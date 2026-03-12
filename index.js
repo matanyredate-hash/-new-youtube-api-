@@ -21,6 +21,23 @@ app.get('/play', async (req, res) => {
         res.setHeader('Content-Type', 'audio/mpeg');
 
         // הזרמת האודיו ישירות מיוטיוב ללקוח (ה-IVR)
+        // ... הקוד הקודם שלך ...
+
+app.get('/play', async (req, res) => {
+    try {
+        const videoId = req.query.id;
+        const youtubeUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        res.setHeader('Content-Type', 'audio/mpeg');
+        ytdl(youtubeUrl, { filter: 'audioonly', quality: 'highestaudio' }).pipe(res);
+    } catch (error) {
+        console.error(error);
+        res.status(500).send("Error");
+    } // סוגר של ה-catch
+}); // סוגר של ה-app.get
+
+app.listen(process.env.PORT || 3000, () => {
+    console.log("Server is running!");
+});
         ytdl(url, { 
             filter: 'audioonly', 
             quality: 'highestaudio',
